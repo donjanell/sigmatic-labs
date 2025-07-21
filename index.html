@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sigmatic Labs Consulting - SaaS Development, Cybersecurity & Technical Consulting Services</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Professional SaaS application development, cybersecurity consulting, and technical consulting services. Expert cloud solutions, security assessments, and digital transformation guidance.">
+    <meta name="keywords" content="SaaS development, cybersecurity consulting, technical consulting, cloud applications, security assessments, penetration testing, digital transformation, software development, enterprise security">
+    <meta name="author" content="Sigmatic Labs Consulting">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+    <meta name="revisit-after" content="7 days">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sigmaticlabs.io/">
+    <meta property="og:title" content="Sigmatic Labs Consulting - SaaS Development & Cybersecurity Experts">
+    <meta property="og:description" content="Professional SaaS application development, cybersecurity consulting, and technical consulting services. Expert cloud solutions and security assessments.">
+    <meta property="og:image" content="https://sigmaticlabs.io/images/og-image.jpg">
+    <meta property="og:site_name" content="Sigmatic Labs Consulting">
+    <meta property="og:locale" content="en_US">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://sigmaticlabs.io/">
+    <meta property="twitter:title" content="Sigmatic Labs Consulting - SaaS Development & Cybersecurity Experts">
+    <meta property="twitter:description" content="Professional SaaS application development, cybersecurity consulting, and technical consulting services. Expert cloud solutions and security assessments.">
+    <meta property="twitter:image" content="https://sigmaticlabs.io/images/twitter-image.jpg">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://sigmaticlabs.io/">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="stylesheet" href="css/style.css">
+
+   
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/emailjs/3.11.0/email.min.js"></script>
+
+    <!-- Structured Data - Organization -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Sigmatic Labs Consulting",
+        "url": "https://sigmaticlabs.io",
+        "logo": "https://sigmaticlabs.io/images/logo.png",
+        "description": "Professional SaaS application development, cybersecurity consulting, and technical consulting services.",
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "US"
+        },
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "Customer Service",
+            "email": "hello@sigmaticlabs.io"
+        },
+        "sameAs": [
+            "https://linkedin.com/company/sigmaticlabs"
+        ]
+    }
+    </script>
+    
+    <!-- Structured Data - Professional Service -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Sigmatic Labs Consulting",
+        "description": "Expert SaaS development, cybersecurity consulting, and technical consulting services for businesses.",
+        "url": "https://sigmaticlabs.io",
+        "telephone": "+1-555-123-4567",
+        "email": "hello@sigmaticlabs.io",
+        "priceRange": "$",
+        "areaServed": "Worldwide",
+        "serviceType": ["SaaS Development", "Cybersecurity Consulting", "Technical Consulting"],
+        "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Consulting Services",
+            "itemListElement": [
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "SaaS Application Development",
+                        "description": "Build scalable, cloud-native applications with modern architectures"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Cybersecurity Consulting",
+                        "description": "Comprehensive security assessments, penetration testing, and security architecture design"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Technical Consulting",
+                        "description": "Strategic technology guidance, architecture reviews, and digital transformation consulting"
+                    }
+                }
+            ]
+        }
+    }
+    </script>
+
+    <!-- <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo h1 {
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: #fff;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+        }
+
+        .hero-visual {
+            position: relative;
+            height: 400px;
+        }
+
+        .geometric-shape {
+            position: absolute;
+            border-radius: 20px;
+            opacity: 0.7;
+        }
+
+        .shape-1 {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            top: 0;
+            right: 0;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape-2 {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(45deg, #48dbfb, #0abde3);
+            bottom: 50px;
+            left: 50px;
+            animation: float 6s ease-in-out infinite 2s;
+        }
+
+        .shape-3 {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #ff9ff3, #f368e0);
+            top: 100px;
+            left: 100px;
+            animation: float 6s ease-in-out infinite 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background: #fff;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background: #fff;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-form h3 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e1e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .captcha-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .captcha-question {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            border: 1px solid #e1e1e1;
+        }
+
+        .captcha-refresh {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #captcha {
+            max-width: 100px;
+        }
+
+        .captcha-error {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .contact-info p {
+            margin-bottom: 1rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: #fff;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Status Messages */
+        .status-message {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .status-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status-loading {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style> -->
+  
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <h1>Sigmatic Labs</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" aria-label="Go to home section">Home</a></li>
+                <li><a href="#services" aria-label="View our services">Services</a></li>
+                <li><a href="#about" aria-label="Learn about us">About</a></li>
+                <li><a href="#contact" aria-label="Contact us">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Sigmatic Labs Consulting</h1>
+                <p>Application Development, Cybersecurity Solutions, AI Integration, and Technical Consulting Services</p>
+                <a href="#contact" class="cta-button" aria-label="Contact us to get started with your project">Get Started</a>
+            </div>
+            <div class="hero-visual">
+                <div class="geometric-shape shape-1"></div>
+                <div class="geometric-shape shape-2"></div>
+                <div class="geometric-shape shape-3"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <article class="service-card">
+                    <div class="service-icon" aria-hidden="true">⚡</div>
+                    <h3>Application Development</h3>
+                    <p>Build scalable, cloud-native SaaS applications with modern architectures. We deliver full-stack solutions from MVP to enterprise-grade platforms using cutting-edge technologies, microservices, and DevOps best practices for maximum performance and reliability.</p>
+                </article>
+                <article class="service-card">
+                    <div class="service-icon" aria-hidden="true">🔐</div>
+                    <h3>Cybersecurity</h3>
+                    <p>Comprehensive cybersecurity assessments, penetration testing, and security architecture design. Protect your business with industry-leading security solutions, compliance strategies, vulnerability assessments, and incident response planning.</p>
+                </article>
+                <article class="service-card">
+                    <div class="service-icon" aria-hidden="true">🚀</div>
+                    <h3>Technical Consulting Services</h3>
+                    <p>Strategic technology guidance, cloud architecture reviews, and digital transformation consulting. We help organizations make informed technology decisions, optimize development processes, and implement scalable solutions for business growth.</p>
+                </article>
+                <article class="service-card">
+                    <div class="service-icon" aria-hidden="true">🤖</div>
+                    <h3>AI Integration</h3>
+                    <p>We help businesses seamlessly integrate cutting-edge AI capabilities into their existing applications, transforming how you serve customers and streamline operations.</p>
+                </article>
+                <article class="service-card">
+                    <div class="service-icon" aria-hidden="true">📱</div>
+                    <h3>Mobile Application Development</h3>
+                    <p>We build custom mobile applications that deliver exceptional user experiences across iOS and Android platforms, from concept to launch and beyond.</p>
+                </article>
+                <article class="service-card">
+                    <div class="service-icon" aria-hidden="true">🌐</div>
+                    <h3>Web Development</h3>
+                    <p>We create professional, responsive business websites that showcase your brand and drive results, from sleek corporate sites to robust e-commerce platforms.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Why Choose Sigmatic Labs</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>At Sigmatic Labs Consulting, we combine deep technical expertise with strategic business insight to deliver exceptional SaaS development and cybersecurity solutions. Our team of seasoned professionals has a proven track record of helping businesses navigate complex technology challenges and achieve their digital transformation goals.</p>
+                    <br>
+                    <p>We specialize in building robust, scalable cloud applications that drive business growth while maintaining the highest security standards. Our approach is collaborative, transparent, and focused on delivering measurable value through modern software development practices and comprehensive security consulting.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Projects Delivered</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">99.9%</div>
+                        <div class="stat-label">Uptime</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Support</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Client Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Let's Build Something Amazing</h2>
+            <div class="contact-content">
+                <div class="contact-form">
+                    <h3>Get in Touch</h3>
+                    <div id="status-message"></div>
+                    <form id="contact-form" role="form" aria-label="Contact form">
+                        <div class="form-group">
+                            <label for="name">Name *</label>
+                            <input type="text" id="name" name="name" required aria-required="true">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required aria-required="true">
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Company</label>
+                            <input type="text" id="company" name="company">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Project Details *</label>
+                            <textarea id="message" name="message" rows="5" required aria-required="true" placeholder="Tell us about your SaaS development, cybersecurity, or technical consulting needs"></textarea>
+                        </div>
+                        <div class="form-group captcha-group" id="captcha-group" style="display: none;">
+                            <label for="captcha">Security Check *</label>
+                            <div class="captcha-container">
+                                <div class="captcha-question" id="captcha-question">
+                                    <span id="num1"></span> + <span id="num2"></span> = ?
+                                </div>
+                                <input type="number" id="captcha" name="captcha" aria-required="true" placeholder="Enter the answer" min="0" max="20">
+                                <button type="button" class="captcha-refresh" onclick="generateCaptcha()" aria-label="Generate new math problem">
+                                    <span aria-hidden="true">🔄</span>
+                                </button>
+                            </div>
+                            <div class="captcha-error" id="captcha-error" style="display: none;">
+                                Incorrect answer. Please try again.
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn" id="submit-btn">Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <h3>Ready to Transform Your Business?</h3>
+                    <p>Whether you need to build a new SaaS application, enhance your security posture, or optimize your technology stack, we're here to help.</p>
+                    <p><strong>Email:</strong> hello@sigmaticlabs.io</p>
+                    <p><strong>Response Time:</strong> Within 24 hours</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Sigmatic Labs Consulting. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize EmailJS only if loaded
+        let emailjsLoaded = false;
+        if (typeof emailjs !== 'undefined') {
+            emailjs.init("YOUR_PUBLIC_KEY_HERE"); // You'll need to replace this with your actual EmailJS public key
+            emailjsLoaded = true;
+        }
+
+        // CAPTCHA functionality
+        let captchaAnswer = 0;
+        let captchaShown = false;
+
+        function generateCaptcha() {
+            const num1 = Math.floor(Math.random() * 10) + 1;
+            const num2 = Math.floor(Math.random() * 10) + 1;
+            
+            document.getElementById('num1').textContent = num1;
+            document.getElementById('num2').textContent = num2;
+            
+            captchaAnswer = num1 + num2;
+            
+            // Clear previous input and error
+            document.getElementById('captcha').value = '';
+            document.getElementById('captcha-error').style.display = 'none';
+        }
+
+        function showCaptcha() {
+            if (!captchaShown) {
+                const captchaGroup = document.getElementById('captcha-group');
+                captchaGroup.style.display = 'block';
+                generateCaptcha();
+                captchaShown = true;
+                
+                // Set the captcha input as required once shown
+                document.getElementById('captcha').setAttribute('required', 'required');
+                
+                // Scroll to captcha smoothly
+                setTimeout(() => {
+                    captchaGroup.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'center' 
+                    });
+                }, 100);
+            }
+        }
+
+        function validateCaptcha() {
+            const userAnswer = parseInt(document.getElementById('captcha').value);
+            const errorElement = document.getElementById('captcha-error');
+            
+            if (userAnswer === captchaAnswer) {
+                errorElement.style.display = 'none';
+                return true;
+            } else {
+                errorElement.style.display = 'block';
+                errorElement.textContent = 'Incorrect answer. Please try again.';
+                generateCaptcha(); // Generate new problem
+                return false;
+            }
+        }
+
+        // Form validation helper
+        function validateRequiredFields() {
+            const requiredFields = ['name', 'email', 'message'];
+            for (let field of requiredFields) {
+                const element = document.getElementById(field);
+                if (!element.value.trim()) {
+                    element.focus();
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        function showStatusMessage(message, type) {
+            const statusDiv = document.getElementById('status-message');
+            statusDiv.innerHTML = `<div class="status-message status-${type}">${message}</div>`;
+            statusDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function clearStatusMessage() {
+            document.getElementById('status-message').innerHTML = '';
+        }
+
+        // Alternative form submission using Formspree (most reliable)
+        async function submitToFormspree(formData) {
+            try {
+                const response = await fetch('https://formspree.io/f/xdkoqrpz', {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: formData.get('name'),
+                        email: formData.get('email'),
+                        company: formData.get('company') || 'Not provided',
+                        message: formData.get('message'),
+                        _replyto: formData.get('email'),
+                        _subject: 'New Contact Form Submission - Sigmatic Labs'
+                    })
+                });
+
+                if (response.ok) {
+                    return { success: true };
+                } else {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || 'Form submission failed');
+                }
+            } catch (error) {
+                return { success: false, error: error.message };
+            }
+        }
+
+        // Fallback: Simple mailto form submission
+        function submitWithMailto(formData) {
+            const name = formData.get('name');
+            const email = formData.get('email');
+            const company = formData.get('company') || 'Not provided';
+            const message = formData.get('message');
+
+            const subject = encodeURIComponent('New Contact Form Submission - Sigmatic Labs');
+            const body = encodeURIComponent(`
+Name: ${name}
+Email: ${email}
+Company: ${company}
+
+Message:
+${message}
+
+---
+This message was sent from the Sigmatic Labs contact form.
+            `);
+
+            window.location.href = `mailto:hello@sigmaticlabs.io?subject=${subject}&body=${body}`;
+            return { success: true };
+        }
+
+        // Main form submission handler
+        document.getElementById('contact-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submit-btn');
+            
+            // Clear any previous status messages
+            clearStatusMessage();
+            
+            // First check if required fields are filled
+            if (!validateRequiredFields()) {
+                showStatusMessage('Please fill in all required fields.', 'error');
+                if (!captchaShown) {
+                    showCaptcha();
+                }
+                return;
+            }
+            
+            // If CAPTCHA hasn't been shown yet, show it and stop submission
+            if (!captchaShown) {
+                showCaptcha();
+                showStatusMessage('Please complete the security check below.', 'error');
+                return;
+            }
+            
+            // If CAPTCHA is shown, validate it
+            if (!validateCaptcha()) {
+                showStatusMessage('Please solve the math problem correctly.', 'error');
+                return;
+            }
+            
+            // Disable submit button and show loading state
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+            showStatusMessage('Sending your message...', 'loading');
+            
+            const formData = new FormData(this);
+            
+            try {
+                // Try Formspree first (most reliable)
+                const result = await submitToFormspree(formData);
+                
+                if (result.success) {
+                    showStatusMessage('Thank you for your message! We\'ll get back to you within 24 hours.', 'success');
+                    this.reset();
+                    document.getElementById('captcha-group').style.display = 'none';
+                    captchaShown = false;
+                    document.getElementById('captcha').removeAttribute('required');
+                } else {
+                    throw new Error(result.error);
+                }
+            } catch (error) {
+                // Fallback to mailto
+                console.log('Primary submission failed, using mailto fallback:', error);
+                submitWithMailto(formData);
+                showStatusMessage('Opening your email client to send the message. If this doesn\'t work, please email us directly at hello@sigmaticlabs.io', 'success');
+                
+                // Reset form after a delay
+                setTimeout(() => {
+                    this.reset();
+                    document.getElementById('captcha-group').style.display = 'none';
+                    captchaShown = false;
+                    document.getElementById('captcha').removeAttribute('required');
+                }, 2000);
+            }
+            
+            // Re-enable submit button
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send Message';
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(15, 15, 35, 0.98)';
+            } else {
+                header.style.background = 'rgba(15, 15, 35, 0.95)';
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .stat-item').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
