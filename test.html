@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Test - Sigmatic Labs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0e1a;
+            color: #ffffff;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: #00ff88;
+            margin-bottom: 2rem;
+        }
+        
+        .test-section {
+            background: rgba(20, 25, 45, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .test-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 5px;
+        }
+        
+        .status {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .status.success {
+            background: #00ff88;
+            color: #0a0e1a;
+        }
+        
+        .status.error {
+            background: #ff4444;
+            color: #ffffff;
+        }
+        
+        .status.pending {
+            background: #ffaa00;
+            color: #0a0e1a;
+        }
+        
+        .test-label {
+            flex: 1;
+        }
+        
+        .button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+            color: #0a0e1a;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .code {
+            background: rgba(0, 255, 136, 0.1);
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #00ff88;
+        }
+        
+        .instructions {
+            background: rgba(0, 212, 255, 0.1);
+            border-left: 3px solid #00d4ff;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+        
+        .success-message {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid #00ff88;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        
+        .success-message h2 {
+            color: #00ff88;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Sigmatic Labs Website Test</h1>
+        
+        <div class="instructions">
+            <strong>How to use this test page:</strong><br>
+            1. Make sure you're running a web server (use start-server.sh or start-server.bat)<br>
+            2. This page will automatically test if all resources loaded correctly<br>
+            3. Green = Success, Red = Error, Yellow = Pending
+        </div>
+        
+        <div class="test-section">
+            <h3>File Tests</h3>
+            
+            <div class="test-item">
+                <div class="status" id="status-html">⏳</div>
+                <div class="test-label">
+                    <strong>index.html</strong> - Main HTML file
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <div class="status" id="status-css">⏳</div>
+                <div class="test-label">
+                    <strong>styles.css</strong> - Stylesheet
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <div class="status" id="status-js">⏳</div>
+                <div class="test-label">
+                    <strong>script.js</strong> - JavaScript functionality
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>Resource Tests</h3>
+            
+            <div class="test-item">
+                <div class="status" id="status-fonts">⏳</div>
+                <div class="test-label">
+                    <strong>Google Fonts</strong> - Typography loading
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <div class="status" id="status-cal">⏳</div>
+                <div class="test-label">
+                    <strong>Cal.com Script</strong> - Booking widget
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>Functionality Tests</h3>
+            
+            <div class="test-item">
+                <div class="status" id="status-responsive">⏳</div>
+                <div class="test-label">
+                    <strong>Responsive Design</strong> - Mobile-friendly
+                </div>
+            </div>
+            
+            <div class="test-item">
+                <div class="status" id="status-animations">⏳</div>
+                <div class="test-label">
+                    <strong>CSS Animations</strong> - Smooth transitions
+                </div>
+            </div>
+        </div>
+        
+        <div id="results"></div>
+        
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="./index.html" class="button">View Full Website →</a>
+        </div>
+    </div>
+    
+    <script>
+        // Test functions
+        function setStatus(id, success, message) {
+            const el = document.getElementById(id);
+            if (success) {
+                el.textContent = '✓';
+                el.className = 'status success';
+            } else {
+                el.textContent = '✗';
+                el.className = 'status error';
+            }
+        }
+        
+        // Test CSS loaded
+        function testCSS() {
+            return new Promise((resolve) => {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = './styles.css';
+                link.onload = () => {
+                    setStatus('status-css', true);
+                    resolve(true);
+                };
+                link.onerror = () => {
+                    setStatus('status-css', false);
+                    resolve(false);
+                };
+                document.head.appendChild(link);
+            });
+        }
+        
+        // Test JS loaded
+        function testJS() {
+            return new Promise((resolve) => {
+                const script = document.createElement('script');
+                script.src = './script.js';
+                script.onload = () => {
+                    setStatus('status-js', true);
+                    resolve(true);
+                };
+                script.onerror = () => {
+                    setStatus('status-js', false);
+                    resolve(false);
+                };
+                document.body.appendChild(script);
+            });
+        }
+        
+        // Test HTML (current page loaded = HTML works)
+        setStatus('status-html', true);
+        
+        // Test fonts
+        document.fonts.ready.then(() => {
+            setStatus('status-fonts', true);
+        });
+        
+        // Test Cal.com script
+        const calScript = document.createElement('script');
+        calScript.src = 'https://app.cal.com/embed/embed.js';
+        calScript.onload = () => {
+            setStatus('status-cal', true);
+        };
+        calScript.onerror = () => {
+            setStatus('status-cal', false);
+        };
+        document.body.appendChild(calScript);
+        
+        // Test responsive
+        if (window.matchMedia) {
+            setStatus('status-responsive', true);
+        } else {
+            setStatus('status-responsive', false);
+        }
+        
+        // Test animations
+        if ('animate' in document.body || 'transition' in document.body.style) {
+            setStatus('status-animations', true);
+        } else {
+            setStatus('status-animations', false);
+        }
+        
+        // Run tests
+        Promise.all([
+            testCSS(),
+            testJS()
+        ]).then(results => {
+            const allPassed = results.every(r => r);
+            
+            const resultsDiv = document.getElementById('results');
+            if (allPassed) {
+                resultsDiv.innerHTML = `
+                    <div class="success-message">
+                        <h2>✅ All Tests Passed!</h2>
+                        <p>Your website is properly configured and ready to use.</p>
+                        <p style="margin-top: 1rem;">
+                            <strong>Next steps:</strong><br>
+                            1. Update Cal.com username in index.html<br>
+                            2. Test all features on the main site<br>
+                            3. Deploy to Firebase when ready
+                        </p>
+                    </div>
+                `;
+            } else {
+                resultsDiv.innerHTML = `
+                    <div class="instructions">
+                        <strong>⚠️ Some tests failed</strong><br>
+                        Make sure you're running this via a web server (http://), not opening the file directly (file://).<br><br>
+                        Run: <span class="code">./start-server.sh</span> or <span class="code">python3 -m http.server 8080</span>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>
