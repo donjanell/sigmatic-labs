@@ -6,6 +6,68 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sigmatic Labs | Modern Software & Security Solutions</title>
 
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Enterprise-grade application development, cybersecurity solutions, and technical consulting. Build scalable SaaS applications with expert cloud architecture and security services.">
+    <meta name="keywords" content="software development, cybersecurity, application development, SaaS, cloud architecture, penetration testing, security consulting, technical mentoring, AI integration, web development, mobile development">
+    <meta name="author" content="Sigmatic Labs">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://sigmaticlabs.io/">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+
+    <!-- Open Graph Meta Tags (Facebook, LinkedIn) -->
+    <meta property="og:title" content="Sigmatic Labs | Modern Software & Security Solutions">
+    <meta property="og:description" content="Enterprise-grade application development, cybersecurity solutions, and technical consulting that drives business transformation.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sigmaticlabs.io/">
+    <meta property="og:image" content="https://sigmaticlabs.io/images/og-image.jpg">
+    <meta property="og:site_name" content="Sigmatic Labs">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sigmatic Labs | Modern Software & Security Solutions">
+    <meta name="twitter:description" content="Enterprise-grade application development, cybersecurity solutions, and technical consulting.">
+    <meta name="twitter:image" content="https://sigmaticlabs.io/images/twitter-card.jpg">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Sigmatic Labs",
+      "url": "https://sigmaticlabs.io",
+      "logo": "https://sigmaticlabs.io/images/logo.png",
+      "description": "Enterprise-grade application development, cybersecurity solutions, and technical consulting.",
+      "email": "hello@sigmaticlabs.io",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "US"
+      },
+      "sameAs": [],
+      "service": [
+        {
+          "@type": "Service",
+          "name": "Application Development",
+          "description": "Build scalable, cloud-native SaaS applications with modern architectures."
+        },
+        {
+          "@type": "Service",
+          "name": "Cybersecurity",
+          "description": "Comprehensive cybersecurity assessments, penetration testing, and security architecture design."
+        },
+        {
+          "@type": "Service",
+          "name": "Technical Consulting",
+          "description": "Strategic technology guidance, cloud architecture reviews, and digital transformation consulting."
+        },
+        {
+          "@type": "Service",
+          "name": "AI Integration",
+          "description": "Seamlessly integrate cutting-edge AI capabilities into your existing applications."
+        }
+      ]
+    }
+    </script>
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +77,9 @@
 
     <!-- Main Stylesheet -->
     <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Google reCAPTCHA v3 -->
+    <script src="https://www.google.com/recaptcha/api.js?render=6LdTJCosAAAAANjuflG7vGi2JZ4Uyo6eMM_u4hWg"></script>
 </head>
 
 <body>
@@ -36,6 +101,7 @@
         </div>
     </nav>
 
+    <main>
     <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="hero-content">
@@ -193,6 +259,11 @@
             </div>
 
             <form class="contact-form" id="contactForm">
+                <!-- Honeypot field (hidden from humans, but bots will fill it) -->
+                <div style="position: absolute; left: -5000px;" aria-hidden="true">
+                    <input type="text" name="website" tabindex="-1" autocomplete="off">
+                </div>
+
                 <div class="form-group">
                     <label for="name">Name *</label>
                     <input type="text" id="name" name="name" required>
@@ -214,9 +285,16 @@
                 </div>
 
                 <button type="submit" class="submit-btn">Send Message</button>
+
+                <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-secondary); text-align: center;">
+                    This site is protected by reCAPTCHA and the Google
+                    <a href="https://policies.google.com/privacy" target="_blank" style="color: var(--accent-primary);">Privacy Policy</a> and
+                    <a href="https://policies.google.com/terms" target="_blank" style="color: var(--accent-primary);">Terms of Service</a> apply.
+                </p>
             </form>
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer>
@@ -229,15 +307,15 @@
     <!-- <div style="width:100%;height:100%;overflow:scroll" id="my-cal-inline-30min"></div> -->
     <script type="text/javascript">
         (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-        Cal("init", "30min", { origin: "https://app.cal.com" });
+        Cal("init", "sigmaticlabs", { origin: "https://app.cal.com" });
 
-        Cal.ns["30min"]("inline", {
+        Cal.ns["sigmaticlabs"]("inline", {
             elementOrSelector: "#my-cal-inline",
             config: { "layout": "month_view" },
-            calLink: "sigmaticlabs/30min",
+            calLink: "sigmaticlabs",
         });
 
-        Cal.ns["30min"]("ui", { 
+        Cal.ns["sigmaticlabs"]("ui", {
             styles: {
                 branding: {
                     brandColor: "#00ff88"
@@ -245,7 +323,10 @@
             },"hideEventTypeDetails": false, "layout": "month_view" });
     </script>
     
+    
+    
     <!-- Cal inline embed code ends -->
+    
 
     <!-- Main JavaScript -->
     <script src="js/script.js"></script>

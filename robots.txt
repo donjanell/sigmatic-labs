@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://sigmaticlabs.io/sitemap.xml
+
+# Disallow specific paths (if any)
+Disallow: /node_modules/
+Disallow: /.git/

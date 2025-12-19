@@ -57,21 +57,83 @@ fadeElements.forEach(element => {
     observer.observe(element);
 });
 
-// Contact form submission
+// Contact form submission with reCAPTCHA and bot protection
 const contactForm = document.getElementById('contactForm');
-contactForm.addEventListener('submit', (e) => {
+const formLoadTime = Date.now(); // Track when form loads
+const RECAPTCHA_SITE_KEY = '6LdTJCosAAAAANjuflG7vGi2JZ4Uyo6eMM_u4hWg'; // Replace with your actual site key
+
+contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    
+
     // Get form data
     const formData = new FormData(contactForm);
     const data = Object.fromEntries(formData);
-    
-    // Here you would typically send the data to your backend
-    console.log('Form submitted:', data);
-    
-    // Show success message (you can customize this)
-    alert('Thank you for your message! We will get back to you within 24 hours.');
-    contactForm.reset();
+
+    // Bot Protection #1: Honeypot field check
+    // If the hidden 'website' field is filled, it's a bot
+    if (data.website) {
+        console.log('Bot detected: Honeypot field filled');
+        return false;
+    }
+
+    // Bot Protection #2: Time-based validation
+    // Humans need at least 3 seconds to fill out the form
+    const timeTaken = Date.now() - formLoadTime;
+    if (timeTaken < 3000) {
+        alert('Please take your time filling out the form.');
+        return false;
+    }
+
+    // Bot Protection #3: Google reCAPTCHA v3
+    try {
+        // Execute reCAPTCHA
+        const token = await grecaptcha.execute(RECAPTCHA_SITE_KEY, {action: 'submit'});
+
+        // Add reCAPTCHA token to form data
+        data.recaptchaToken = token;
+
+        // Remove bot-protection fields before sending
+        delete data.website;
+
+        // Disable submit button to prevent multiple submissions
+        const submitBtn = contactForm.querySelector('.submit-btn');
+        const originalText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+
+        // Send form data to Firebase Cloud Function
+        const response = await fetch('https://submitcontactform-yygg4mxatq-uc.a.run.app', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            // Show success message
+            alert('Thank you for your message! We will get back to you within 24 hours.');
+            contactForm.reset();
+        } else {
+            // Show error message
+            alert(`Error: ${result.error || 'Failed to submit form. Please try again.'}`);
+        }
+
+        // Re-enable submit button
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+
+    } catch (error) {
+        console.error('Form submission error:', error);
+        alert('There was an error submitting the form. Please try again.');
+
+        // Re-enable submit button
+        const submitBtn = contactForm.querySelector('.submit-btn');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message';
+    }
 });
 
 // Scroll to Cal.com widget
